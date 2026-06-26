@@ -1,4 +1,4 @@
-import { Check, Car, User, Droplets, Utensils, Ticket, Waves, Bike, Brush, Info } from "lucide-react";
+import { Check, Car, User, Droplets, Utensils, Ticket, Waves, Bike, Brush, Info, ShieldAlert } from "lucide-react";
 
 interface InclusionProps {
   included: string[];
@@ -18,6 +18,17 @@ export default function TourInclusion({ included, notIncluded }: InclusionProps)
     if (text.includes("scooter")) return <Bike size={20} />;
     return <Check size={20} />;
   };
+
+  // Dynamické hlídání obsahu pro pravou stranu (Not Included)
+  const isLunchFocused = notIncluded.toLowerCase().includes("lunch") || notIncluded.toLowerCase().includes("food");
+  
+  const notIncludedTitle = isLunchFocused ? "Lunch & Food" : "Exclusions";
+  const notIncludedIcon = isLunchFocused ? (
+    <Utensils size={24} className="text-orange-500/70" />
+  ) : (
+    <ShieldAlert size={24} className="text-stone-500/70" />
+  );
+  const iconBgColor = isLunchFocused ? "bg-orange-50" : "bg-stone-100";
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 border border-stone-100 rounded-[2.5rem] overflow-hidden bg-white shadow-sm mt-12">
@@ -45,7 +56,7 @@ export default function TourInclusion({ included, notIncluded }: InclusionProps)
         </ul>
       </div>
 
-      {/* PRAVÁ STRANA: NOT INCLUDED (LUNCH FOCUS) */}
+      {/* PRAVÁ STRANA: NOT INCLUDED (DYNAMICKÁ) */}
       <div className="p-8 md:p-12 bg-stone-50/50">
         <div className="flex items-center gap-3 mb-8">
           <div className="w-8 h-8 rounded-lg bg-stone-200 flex items-center justify-center text-stone-500">
@@ -58,11 +69,13 @@ export default function TourInclusion({ included, notIncluded }: InclusionProps)
 
         <div className="bg-white p-6 rounded-3xl border border-stone-100 shadow-sm">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-orange-50 flex items-center justify-center shrink-0">
-              <Utensils size={24} className="text-orange-500/70" />
+            <div className={`w-12 h-12 rounded-2xl ${iconBgColor} flex items-center justify-center shrink-0`}>
+              {notIncludedIcon}
             </div>
             <div>
-              <p className="text-emerald-950 font-black uppercase text-xs tracking-widest mb-1">Lunch & Food</p>
+              <p className="text-emerald-950 font-black uppercase text-xs tracking-widest mb-1">
+                {notIncludedTitle}
+              </p>
               <p className="text-stone-600 leading-relaxed font-medium">
                 {notIncluded}
               </p>
