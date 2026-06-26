@@ -83,9 +83,9 @@ export default function TourInclusion({ included, notIncluded }: InclusionProps)
           </div>
         </div>
         
-        <p className="mt-8 text-sm text-stone-400 font-medium italic">
+        {/*<p className="mt-8 text-sm text-stone-400 font-medium italic">
           * Personal travel insurance is not included
-        </p>
+        </p>*/}
       </div>
       
     </div>
