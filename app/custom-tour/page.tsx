@@ -127,7 +127,7 @@ export default function CustomTourPage() {
           >
             {status === "loading" ? "Processing..." : (
               <>
-                Send Meesage <Send size={20} />
+                Send Message <Send size={20} />
               </>
             )}
           </button>
