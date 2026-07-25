@@ -1,23 +1,21 @@
 import type { Metadata } from "next";
-// 1. Změníme import z Inter na Poppins
 import { Poppins } from "next/font/google"; 
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CookieBanner from "@/components/CookieBanner";
-import { GoogleAnalytics } from '@next/third-parties/google'
+import { GoogleAnalytics } from "@next/third-parties/google";
 
-// 2. Nastavíme font Poppins a vybereme řezy (weights), které na webu používáme
 const poppins = Poppins({ 
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"], // Od normálního textu po extra tučné nadpisy
-  variable: '--font-poppins', // Volitelné: vytvoří CSS proměnnou
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-poppins",
 });
 
 export const metadata: Metadata = {
   title: {
     default: "BohemiaPath | Discover Hidden Gems of Czechia",
-    template: "%s | BohemiaPath"
+    template: "%s | BohemiaPath",
   },
   description: "Experience authentic hiking tours through the most beautiful landscapes of Bohemia. Expert-led tours, hidden trails, and unforgettable memories in Czechia.",
   keywords: ["hiking tours Czechia", "Bohemia hiking", "Czech Republic guide", "BohemiaPath", "active holidays Czechia", "hiking in Bohemia"],
@@ -35,7 +33,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/Jizerky.jpg", // Do složky /public dej obrázek og-image.jpg (1200x630px)
+        url: "/Jizerky.jpg",
         width: 1200,
         height: 630,
         alt: "BohemiaPath Hiking Tours",
@@ -59,9 +57,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      {/* 3. Změníme inter.className na poppins.className */}
-      <body className={`${poppins.className} flex flex-col min-h-screen bg-stone-50`}>
+    <html lang="en" className={poppins.variable}>
+      <body className={`${poppins.className} flex flex-col min-h-screen bg-[#f7f4ed] text-[#1c1917] antialiased`}>
         <Navbar />
         <div className="grow">
           {children}

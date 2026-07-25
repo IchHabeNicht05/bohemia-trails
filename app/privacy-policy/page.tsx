@@ -1,58 +1,85 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client";
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 export default function PrivacyPolicy() {
   const router = useRouter();
 
   return (
-    <main className="min-h-screen pt-32 pb-20 px-6 max-w-6xl mx-auto">
-      <button 
-        onClick={() => router.back()}
-        className="flex items-center gap-2 text-emerald-400 hover:text-white transition-all mb-10 font-bold uppercase text-xs tracking-[0.2em]"
-      >
-        <ArrowLeft size={16} /> Back
-      </button>
+    <main className="min-h-screen bg-[#f7f4ed] pt-28 pb-24 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto">
+        
+        {/* TLAČÍTKO ZPĚT */}
+        <button
+          onClick={() => router.back()}
+          className="inline-flex items-center gap-2 text-[#1b4332] hover:text-[#122e22] font-bold mb-10 transition-colors text-xs uppercase tracking-widest cursor-pointer group"
+        >
+          <ArrowLeft
+            size={18}
+            className="group-hover:-translate-x-1 transition-transform"
+          />
+          Back
+        </button>
 
-      <div className="mb-12">
-        <h1 className="text-5xl md:text-5xl font-black text-white tracking-tighter leading-none">
-          Privacy <span className="text-emerald-500">Policy</span>
-        </h1>
-        <p className="text-emerald-100/40 text-xs font-medium max-w-xl mt-2">
-          Your trust is our priority. Here is how we handle your data with care and respect.
-        </p>
-      </div>
-
-      <div className="bg-white rounded-[3rem] p-8 md:p-16 shadow-2xl space-y-12">
-        <section className="space-y-4">
-          <h2 className="text-2xl font-black text-emerald-950 uppercase tracking-tight">1. Data Controller</h2>
-          <p className="text-stone-600 leading-relaxed text-lg md:text-xl">
-            The data controller responsible for your personal information is <strong className="text-emerald-950">BohemiaPath</strong>. 
-            We take your privacy seriously and process your data in accordance with GDPR regulations.
+        {/* HLAVIČKA */}
+        <div className="mb-12">
+          <div className="inline-block px-4 py-1.5 bg-[#1b4332]/10 border border-[#1b4332]/15 text-[#1b4332] text-xs font-extrabold tracking-widest uppercase rounded-full mb-4">
+            Data Protection
+          </div>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#1c1917] tracking-tight leading-none mb-4">
+            Privacy <span className="text-[#1b4332]">Policy</span>
+          </h1>
+          <p className="text-[#57534e] text-base sm:text-lg font-medium max-w-2xl">
+            Your trust is our priority. Here is how we handle your personal data with care and respect.
           </p>
-        </section>
+        </div>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-black text-emerald-950 uppercase tracking-tight">2. Data We Collect</h2>
-          <p className="text-stone-600 leading-relaxed text-lg md:text-xl">
-            We collect information you provide directly via our contact and booking forms, including your <span className="text-emerald-600 font-bold">name, email address</span>, and any details regarding your travel plans or fitness level.
-          </p>
-        </section>
+        {/* OBSAHOVÁ KARTA */}
+        <div className="bg-white rounded-[2.5rem] p-8 sm:p-12 md:p-16 shadow-sm border border-[#1c1917]/10 space-y-12">
+          
+          <section className="space-y-4">
+            <h2 className="text-2xl font-extrabold text-[#1c1917] tracking-tight">
+              1. Data Controller
+            </h2>
+            <p className="text-[#57534e] leading-relaxed text-base sm:text-lg font-medium">
+              The data controller responsible for your personal information is <strong className="text-[#1c1917]">BohemiaPath</strong>. We process your data strictly in accordance with European GDPR regulations.
+            </p>
+          </section>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-black text-emerald-950 uppercase tracking-tight">3. Third-Party Processors</h2>
-          <p className="text-stone-600 leading-relaxed text-lg md:text-xl">
-            Your data is used solely to provide tailor-made tour offers. We use <strong className="text-emerald-950">Formspree</strong> as a secure third-party processor to handle form submissions. We never sell your data to third parties.
-          </p>
-        </section>
+          <section className="space-y-4">
+            <h2 className="text-2xl font-extrabold text-[#1c1917] tracking-tight">
+              2. Information We Collect
+            </h2>
+            <p className="text-[#57534e] leading-relaxed text-base sm:text-lg font-medium">
+              We collect information you voluntarily provide via our contact and custom tour request forms, such as your <strong className="text-[#1b4332]">name, email address</strong>, preferred tour dates, group details, and travel preferences.
+            </p>
+          </section>
 
-        <section className="space-y-4 pt-8 border-t border-stone-100">
-          <p className="text-stone-400 text-sm uppercase font-bold tracking-widest">
-            Your rights: You can request access, correction or deletion of your data at any time.
-          </p>
-        </section>
+          <section className="space-y-4">
+            <h2 className="text-2xl font-extrabold text-[#1c1917] tracking-tight">
+              3. Processing & Third Parties
+            </h2>
+            <p className="text-[#57534e] leading-relaxed text-base sm:text-lg font-medium">
+              Your information is used solely to plan and communicate details regarding your requested tours. We use <strong className="text-[#1c1917]">Formspree</strong> as a secure service to process contact form submissions. We never sell or lease your personal data to third parties.
+            </p>
+          </section>
+
+          <section className="pt-8 border-t border-[#1c1917]/10 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+            <div className="p-3 bg-[#1b4332]/10 text-[#1b4332] rounded-2xl shrink-0">
+              <ShieldCheck size={28} />
+            </div>
+            <div>
+              <h4 className="font-extrabold text-[#1c1917] text-base mb-1">Your Rights</h4>
+              <p className="text-[#57534e] text-sm font-semibold leading-relaxed">
+                You can request access, corrections, or complete deletion of your personal data at any time by contacting us directly.
+              </p>
+            </div>
+          </section>
+
+        </div>
+
       </div>
     </main>
   );

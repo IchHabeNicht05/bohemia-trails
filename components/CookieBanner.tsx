@@ -1,15 +1,14 @@
-/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { Cookie } from "lucide-react";
 
 export default function CookieBanner() {
-  // Začneme s false, aby se na serveru nic nevykreslilo
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Kontrolu uděláme až v prohlížeči
+    // Kontrolu souhlasu v localStorage spouštíme až na klientovi
     const consent = localStorage.getItem("cookie-consent");
     if (!consent) {
       setIsVisible(true);
@@ -21,19 +20,38 @@ export default function CookieBanner() {
     setIsVisible(false);
   };
 
-  // Pokud není vidět, nevracíme nic
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-6 left-6 right-6 z-100 md:left-auto md:max-w-sm">
-      <div className="bg-emerald-950 border border-emerald-800 p-6 rounded-4xl shadow-2xl">
-        <p className="text-emerald-50 text-sm mb-4 leading-relaxed">
-          We use cookies to ensure you get the best experience on our website. 
-          Read our <Link href="/cookie-policy" className="text-emerald-400 underline underline-offset-4">Cookie Policy</Link>.
+    <div className="fixed bottom-4 left-4 right-4 z-50 md:left-auto md:right-6 md:bottom-6 md:max-w-sm">
+      <div className="bg-[#133124] border border-white/15 p-6 rounded-3xl shadow-2xl text-white backdrop-blur-md">
+        
+        {/* Hlavička s ikonou */}
+        <div className="flex items-center gap-3 mb-3">
+          <div className="p-2 bg-white/10 rounded-xl text-[#00df89] shrink-0">
+            <Cookie size={20} />
+          </div>
+          <h4 className="font-extrabold text-sm tracking-tight text-white">
+            We value your privacy
+          </h4>
+        </div>
+
+        {/* Text */}
+        <p className="text-emerald-100/80 text-xs mb-5 leading-relaxed font-medium">
+          We use cookies to ensure you get the best experience on our website. Read our{" "}
+          <Link
+            href="/cookie-policy"
+            className="text-[#00df89] underline underline-offset-4 hover:text-white transition-colors font-semibold"
+          >
+            Cookie Policy
+          </Link>
+          .
         </p>
+
+        {/* Tlačítko pro přijetí */}
         <button
           onClick={acceptCookies}
-          className="w-full bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold py-3 rounded-xl transition-all uppercase text-xs tracking-widest"
+          className="w-full bg-[#00df89] hover:bg-[#00c77a] text-[#133124] font-extrabold py-3 px-4 rounded-xl transition-all uppercase text-[11px] tracking-widest shadow-md hover:shadow-lg active:scale-[0.98]"
         >
           Got it!
         </button>

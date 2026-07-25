@@ -1,16 +1,16 @@
 export const Hero = () => {
   return (
-    <div className="text-center">
-      {/* Malý badge nad nadpisem
-      {<span className="inline-block px-4 py-1.5 bg-emerald-500/20 backdrop-blur-md border border-emerald-400/30 text-emerald-300 text-xs font-black uppercase tracking-[0.2em] rounded-full mb-6">
+    <div className="text-center max-w-4xl mx-auto px-4">
+      {/*<div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-md border border-white/20 text-emerald-300 text-xs font-bold uppercase tracking-[0.2em] rounded-full mb-6">
+        <span className="w-2 h-2 rounded-full bg-[#00df89] animate-pulse" />
         Discover Czechia with a Local
-      </span>*/}
+      </div>*/}
       
-      <h1 className="text-6xl md:text-8xl font-black text-white mb-6 tracking-tighter leading-[0.9]">
+      <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold text-white mb-6 tracking-tight leading-[1.05]">
         Bohemia<span className="text-emerald-400">Path</span>
       </h1>
       
-      <p className="text-lg md:text-xl text-emerald-50/80 max-w-xl mx-auto font-medium leading-relaxed">
+      <p className="text-base sm:text-lg text-emerald-50/90 max-w-xl mx-auto font-medium leading-relaxed mb-8">
         Explore the hidden gems of Czechia
       </p>
     </div>

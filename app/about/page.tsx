@@ -7,70 +7,103 @@ import { useRouter } from "next/navigation";
 
 export default function AboutPage() {
   const router = useRouter();
-  
+
   return (
-    <main className="min-h-screen pt-32 pb-20 px-6 max-w-6xl mx-auto">
-      <button 
-        onClick={() => router.back()}
-        className="flex items-center gap-2 text-emerald-400 hover:text-white transition-colors mb-10 font-bold uppercase text-xs tracking-[0.2em]"
-      >
-        <ArrowLeft size={16} /> Back
-      </button>
-
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+    <main className="min-h-screen bg-[#f7f4ed] pt-28 pb-24 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto">
         
-        <div className="relative">
-          <div className="relative aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl border border-white/10">
-            <Image 
-              src="/aboutme.webp" 
-              alt="Vojta - Your Guide" 
-              fill 
-              className="object-cover transition-all duration-700"
-              priority
-            />
+        {/* TLAČÍTKO ZPĚT */}
+        <button
+          onClick={() => router.back()}
+          className="inline-flex items-center gap-2 text-[#1b4332] hover:text-[#122e22] font-bold mb-8 transition-colors text-xs uppercase tracking-widest cursor-pointer group"
+        >
+          <ArrowLeft
+            size={18}
+            className="group-hover:-translate-x-1 transition-transform"
+          />
+          Back
+        </button>
+
+        {/* HLAVNÍ NADPIS - UPRAVENÁ PŘÍJEMNĚJŠÍ VELIKOST */}
+        <div className="mb-10">
+          <div className="inline-block px-4 py-1.5 bg-[#1b4332]/10 border border-[#1b4332]/15 text-[#1b4332] text-xs font-extrabold tracking-widest uppercase rounded-full mb-3">
+            Local Guide & Founder
           </div>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#1c1917] tracking-tight leading-none">
+            About <span className="text-[#1b4332]">Me</span>
+          </h1>
         </div>
 
-        <div className="space-y-10">
-          <header>
-            <h1 className="text-6xl font-black text-white tracking-tighter leading-none mb-4">
-              About <span className="text-emerald-500 text-outline">Me</span>
-            </h1>
-            <div className="h-1 w-20 bg-emerald-500 rounded-full" />
-          </header>
-
-          <div className="space-y-6">
-            <p className="text-2xl font-bold text-white leading-tight">
-              My name is <span className="text-emerald-500">Vojta</span>. I was born in the Jizera Mountains, and after seven years in Prague, I returned back home.
-            </p>
+        {/* HLAVNÍ KARTA */}
+        <div className="bg-white rounded-[2.5rem] p-8 sm:p-12 md:p-16 shadow-sm border border-[#1c1917]/10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             
-            <p className="text-stone-400 text-lg leading-relaxed">
-              The surrounding mountains have always fascinated me, and I would love to show them to you — not just the famous places, but also the hidden corners, forgotten stories, and the unique atmosphere that make this region so special.
-            </p>
-
-            <p className="text-stone-400 text-lg leading-relaxed">
-              Together, we’ll explore beautiful landscapes, mountain trails, local history, and places most tourists never get to see
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-8 pt-8 border-t border-white/10">
-            <div className="flex items-start gap-4">
-              <Mountain className="text-emerald-500 shrink-0" size={24} />
-              <div>
-                <p className="text-white font-bold uppercase text-xs tracking-widest">Expertise</p>
-                <p className="text-stone-500 text-sm">Local Peaks & Trails</p>
+            {/* VELKÁ FOTOGRAFIE (5 sloupců) */}
+            <div className="lg:col-span-5 relative">
+              <div className="relative aspect-[3/4] sm:aspect-[4/5] lg:aspect-[3/4] rounded-[2rem] overflow-hidden shadow-xl border border-[#1c1917]/10 bg-[#f7f4ed]">
+                <Image
+                  src="/aboutme.webp"
+                  alt="Vojta - Your Local Guide"
+                  fill
+                  className="object-cover"
+                  priority
+                />
               </div>
             </div>
-            <div className="flex items-start gap-4">
-              <Map className="text-emerald-500 shrink-0" size={24} />
-              <div>
-                <p className="text-white font-bold uppercase text-xs tracking-widest">Focus</p>
-                <p className="text-stone-500 text-sm">Forgotten History</p>
+
+            {/* TEXTOVÝ OBSAH (7 sloupců) */}
+            <div className="lg:col-span-7 space-y-8">
+              
+              <div className="space-y-6">
+                <p className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#1c1917] leading-tight tracking-tight">
+                  My name is <span className="text-[#1b4332]">Vojta</span>. I was born in the Jizera Mountains, and after seven years in Prague, I returned back home.
+                </p>
+                
+                <p className="text-[#57534e] text-lg sm:text-xl leading-relaxed font-medium">
+                  The surrounding mountains have always fascinated me, and I would love to show them to you — not just the famous places, but also the hidden corners, forgotten stories, and the unique atmosphere that make this region so special.
+                </p>
+
+                <p className="text-[#57534e] text-lg sm:text-xl leading-relaxed font-medium">
+                  Together, we’ll explore beautiful landscapes, mountain trails, local history, and places most tourists never get to see.
+                </p>
               </div>
+
+              {/* HIGHLIGHTS GRID */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-8 border-t border-[#1c1917]/10">
+                <div className="bg-[#f7f4ed] p-5 rounded-2xl border border-[#1c1917]/5 flex items-center gap-4">
+                  <div className="p-3 bg-white rounded-xl text-[#1b4332] shadow-sm shrink-0">
+                    <Mountain size={24} />
+                  </div>
+                  <div>
+                    <p className="text-[#1c1917] font-extrabold uppercase text-xs tracking-widest mb-0.5">
+                      Expertise
+                    </p>
+                    <p className="text-[#57534e] text-sm font-semibold">
+                      Local Peaks & Secret Trails
+                    </p>
+                  </div>
+                </div>
+
+                <div className="bg-[#f7f4ed] p-5 rounded-2xl border border-[#1c1917]/5 flex items-center gap-4">
+                  <div className="p-3 bg-white rounded-xl text-[#1b4332] shadow-sm shrink-0">
+                    <Map size={24} />
+                  </div>
+                  <div>
+                    <p className="text-[#1c1917] font-extrabold uppercase text-xs tracking-widest mb-0.5">
+                      Focus
+                    </p>
+                    <p className="text-[#57534e] text-sm font-semibold">
+                      Forgotten History & Lore
+                    </p>
+                  </div>
+                </div>
+              </div>
+
             </div>
+
           </div>
         </div>
-        
+
       </div>
     </main>
   );

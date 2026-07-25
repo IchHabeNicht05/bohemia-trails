@@ -8,50 +8,71 @@ export default function CookiePolicy() {
   const router = useRouter();
 
   return (
-    <main className="min-h-screen pt-32 pb-20 px-6 max-w-6xl mx-auto">
-      <button 
-        onClick={() => router.back()}
-        className="flex items-center gap-2 text-emerald-400 hover:text-white transition-all mb-10 font-bold uppercase text-xs tracking-[0.2em]"
-      >
-        <ArrowLeft size={16} /> Back
-      </button>
+    <main className="min-h-screen bg-[#f7f4ed] pt-28 pb-24 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-5xl mx-auto">
+        
+        {/* TLAČÍTKO ZPĚT */}
+        <button
+          onClick={() => router.back()}
+          className="inline-flex items-center gap-2 text-[#1b4332] hover:text-[#122e22] font-bold mb-10 transition-colors text-xs uppercase tracking-widest cursor-pointer group"
+        >
+          <ArrowLeft
+            size={18}
+            className="group-hover:-translate-x-1 transition-transform"
+          />
+          Back
+        </button>
 
-      <div className="mb-12">
-        <h1 className="text-5xl md:text-5xl font-black text-white tracking-tighter leading-none">
-          Cookie <span className="text-emerald-500">Policy</span>
-        </h1>
-        <p className="text-emerald-100/40 text-xs font-medium max-w-xl mt-2">
-          Transparent information about how we use digital footprints to improve your experience.
-        </p>
-      </div>
-
-      <div className="bg-white rounded-[3rem] p-8 md:p-16 shadow-2xl space-y-12">
-        <section className="space-y-4">
-          <h2 className="text-2xl font-black text-emerald-950 uppercase tracking-tight">What are Cookies?</h2>
-          <p className="text-stone-600 leading-relaxed text-lg md:text-xl">
-            Cookies are small text files that are stored on your device when you visit a website. They help the website function properly and provide a better user experience.
+        {/* HLAVIČKA */}
+        <div className="mb-12">
+          <div className="inline-block px-4 py-1.5 bg-[#1b4332]/10 border border-[#1b4332]/15 text-[#1b4332] text-xs font-extrabold tracking-widest uppercase rounded-full mb-4">
+            Digital Privacy
+          </div>
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-[#1c1917] tracking-tight leading-none mb-4">
+            Cookie <span className="text-[#1b4332]">Policy</span>
+          </h1>
+          <p className="text-[#57534e] text-base sm:text-lg font-medium max-w-2xl">
+            Transparent information on how we use essential web technology to ensure a smooth website experience.
           </p>
-        </section>
+        </div>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-black text-emerald-950 uppercase tracking-tight">How We Use Cookies</h2>
-          <p className="text-stone-600 leading-relaxed text-lg md:text-xl">
-            Currently, BohemiaPath uses only <strong className="text-emerald-600">essential technical cookies</strong>. These are necessary for the website to load correctly and for security purposes, such as processing our contact forms via Formspree.
-          </p>
-        </section>
+        {/* OBSAHOVÁ KARTA */}
+        <div className="bg-white rounded-[2.5rem] p-8 sm:p-12 md:p-16 shadow-sm border border-[#1c1917]/10 space-y-12">
+          
+          <section className="space-y-4">
+            <h2 className="text-2xl font-extrabold text-[#1c1917] tracking-tight">
+              What Are Cookies?
+            </h2>
+            <p className="text-[#57534e] leading-relaxed text-base sm:text-lg font-medium">
+              Cookies are small text files stored on your device when you visit a website. They help websites function securely and efficiently.
+            </p>
+          </section>
 
-        <section className="space-y-4">
-          <h2 className="text-2xl font-black text-emerald-950 uppercase tracking-tight">Third-Party Cookies</h2>
-          <p className="text-stone-600 leading-relaxed text-lg md:text-xl">
-            We do not use any marketing or analytical cookies (like Google Analytics or Facebook Pixel) at this moment. If we decide to add these in the future, we will update this policy and ask for your explicit consent.
-          </p>
-        </section>
+          <section className="space-y-4">
+            <h2 className="text-2xl font-extrabold text-[#1c1917] tracking-tight">
+              How We Use Cookies
+            </h2>
+            <p className="text-[#57534e] leading-relaxed text-base sm:text-lg font-medium">
+              BohemiaPath currently uses only <strong className="text-[#1b4332]">essential technical cookies</strong>. These are strictly necessary for the website to render correctly and to process security checks for contact form submissions.
+            </p>
+          </section>
 
-        <section className="space-y-4 pt-8 border-t border-stone-100">
-          <p className="text-stone-400 text-sm uppercase font-bold tracking-widest">
-            Last updated: May 2026
-          </p>
-        </section>
+          <section className="space-y-4">
+            <h2 className="text-2xl font-extrabold text-[#1c1917] tracking-tight">
+              Third-Party Tracking
+            </h2>
+            <p className="text-[#57534e] leading-relaxed text-base sm:text-lg font-medium">
+              We do not use advertising, retargeting, or invasive analytical tracking cookies. If we introduce optional analytical tools in the future, we will update this policy and request your explicit consent first.
+            </p>
+          </section>
+
+          <section className="pt-8 border-t border-[#1c1917]/10 flex items-center gap-3 text-[#57534e] text-xs font-extrabold uppercase tracking-widest">
+            <Cookie size={18} className="text-[#1b4332]" />
+            <span>Last Updated: May 2026</span>
+          </section>
+
+        </div>
+
       </div>
     </main>
   );

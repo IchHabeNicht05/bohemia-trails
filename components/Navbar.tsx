@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronRight } from "lucide-react";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -12,7 +12,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 10);
     };
 
     if (isOpen) {
@@ -40,100 +40,122 @@ export default function Navbar() {
 
   return (
     <>
-      {/* MOBILNÍ MENU OVERLAY */}
-      <div 
-        className={`fixed inset-0 z-60 md:hidden transition-opacity duration-100 ${
-          isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
+      <header
+        className={`
+          sticky top-0 z-50 w-full transition-all duration-300
+          bg-[#133124] border-b border-white/10
+          ${isScrolled ? "shadow-xl bg-[#0f291e]" : ""}
+        `}
       >
-        {/* POZADÍ - Bleskový blur */}
-        <div 
-          className="absolute inset-0 bg-emerald-950/80 backdrop-blur-xl transform-gpu" 
-          onClick={closeMenu} 
-        />
-        
-        {/* OBSAH - Bez pohybu (translate), jen čisté zobrazení pro maximální rychlost */}
-        <div className="relative h-full flex flex-col items-center justify-center p-8">
-          <div className="absolute top-8 left-8 right-8 flex justify-between items-center">
-            <span className="text-2xl font-black tracking-tighter text-white">
-              Bohemia<span className="text-emerald-500">Path</span>
-            </span>
-            <button onClick={closeMenu} className="text-white p-2">
-              <X size={32} />
-            </button>
-          </div>
-
-          <div className="flex flex-col items-center gap-10 w-full">
-            {navLinks.map((link) => (
-              <Link 
-                key={link.name}
-                href={link.path} 
-                onClick={closeMenu} 
-                className={`text-4xl font-black tracking-tight ${
-                  isActive(link.path) ? "text-emerald-400" : "text-white"
-                }`}
-              >
-                {link.name}
-              </Link>
-            ))}
-            
-            <Link 
-              href="/custom-tour" 
-              onClick={closeMenu}
-              className="mt-8 w-full max-w-xs text-center px-8 py-5 bg-emerald-500 text-emerald-950 font-black rounded-full text-xl shadow-2xl active:scale-95 transition-transform uppercase tracking-widest"
-            >
-              Custom Tour
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* 3. HLAVNÍ PLOVOUCÍ LIŠTA (Navbar Pill) */}
-      <div className="fixed top-0 w-full z-50 flex justify-center px-4 py-6 pointer-events-none">
-        <nav 
-          className={`
-            pointer-events-auto transition-all duration-700 ease-in-out flex items-center justify-between
-            bg-emerald-900/50 backdrop-blur-xl border border-white/10 shadow-2xl
-            ${isScrolled 
-              ? "w-full max-w-4xl py-3 px-6 rounded-full translate-y-0" 
-              : "w-full max-w-6xl py-4 px-8 rounded-full sm:rounded-[2.5rem] translate-y-2"
-            }
-          `}
-        >
-          <Link href="/" className="text-xl sm:text-2xl font-black tracking-tighter shrink-0">
-            <span className="text-white">Bohemia</span><span className="text-emerald-500">Path</span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between relative">
+          
+          {/* LOGO */}
+          <Link
+            href="/"
+            onClick={closeMenu}
+            className="text-xl sm:text-2xl font-black tracking-tight text-white shrink-0 z-10"
+          >
+            Bohemia<span className="text-[#00df89]">Path</span>
           </Link>
 
-          {/* Desktop menu */}
-          <div className="hidden md:flex items-center gap-10">
+          {/* DESKTOP MENU */}
+          <div className="hidden lg:flex items-center gap-8 xl:gap-10">
             {navLinks.map((link) => (
-              <Link 
+              <Link
                 key={link.name}
-                href={link.path} 
-                className={`text-sm font-bold tracking-widest transition-colors hover:text-emerald-400 ${
-                  isActive(link.path) ? "text-emerald-400" : "text-emerald-50/80"
+                href={link.path}
+                className={`text-xs xl:text-sm font-bold tracking-widest transition-colors hover:text-[#00df89] ${
+                  isActive(link.path)
+                    ? "text-[#00df89] border-b-2 border-[#00df89] pb-1"
+                    : "text-emerald-50/80"
                 }`}
               >
                 {link.name}
               </Link>
             ))}
-            <Link 
-              href="/custom-tour" 
-              className="px-6 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold rounded-full transition-all hover:scale-105 shadow-lg text-xs uppercase tracking-widest"
+
+            <Link
+              href="/custom-tour"
+              className="px-6 py-2.5 bg-[#00df89] hover:bg-[#00c478] text-[#133124] font-bold rounded-full transition-all hover:scale-105 shadow-sm text-xs uppercase tracking-widest"
             >
               Custom Tour
             </Link>
           </div>
 
-          {/* Hamburger button */}
-          <button 
-            className="md:hidden text-white p-2"
-            onClick={() => setIsOpen(true)}
+          {/* HAMBURGER TLAČÍTKO PRO MOBILY */}
+          <button
+            className="lg:hidden text-white p-2.5 rounded-xl bg-white/5 border border-white/10 active:scale-95 transition-all z-10 cursor-pointer"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label="Toggle Menu"
           >
-            <Menu size={28} />
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
-        </nav>
-      </div>
+
+          {/* MOBILNÍ DROPDOWN MENU (PLOVOUCÍ KARTA POD HEADEREM) */}
+          <div
+            className={`
+              absolute top-full left-0 right-0 p-4 lg:hidden transition-all duration-300 ease-in-out origin-top
+              ${
+                isOpen
+                  ? "opacity-100 scale-y-100 translate-y-0 pointer-events-auto"
+                  : "opacity-0 scale-y-95 -translate-y-2 pointer-events-none"
+              }
+            `}
+          >
+            <div className="bg-[#0f291e] border border-white/15 rounded-3xl p-5 shadow-2xl backdrop-blur-2xl space-y-2">
+              <div className="space-y-1">
+                {navLinks.map((link) => {
+                  const active = isActive(link.path);
+                  return (
+                    <Link
+                      key={link.name}
+                      href={link.path}
+                      onClick={closeMenu}
+                      className={`
+                        flex items-center justify-between px-4 py-3 rounded-2xl text-base font-extrabold transition-all
+                        ${
+                          active
+                            ? "bg-[#00df89]/10 text-[#00df89] border border-[#00df89]/20"
+                            : "text-white/80 hover:text-white hover:bg-white/5"
+                        }
+                      `}
+                    >
+                      <span>{link.name}</span>
+                      <ChevronRight
+                        size={16}
+                        className={`transition-transform ${
+                          active ? "text-[#00df89] translate-x-1" : "text-white/30"
+                        }`}
+                      />
+                    </Link>
+                  );
+                })}
+              </div>
+
+              {/* TLAČÍTKO V MENU */}
+              <div className="pt-2 border-t border-white/10">
+                <Link
+                  href="/custom-tour"
+                  onClick={closeMenu}
+                  className="w-full flex items-center justify-center py-4 bg-[#00df89] hover:bg-[#00c478] text-[#133124] font-black rounded-2xl shadow-lg active:scale-98 transition-transform uppercase text-xs tracking-widest"
+                >
+                  Custom Tour
+                </Link>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      {/* JEMNÉ POZADÍ PRO ZTMAVENÍ STRÁNKY PŘI OTEVŘENÉM MENU */}
+      <div
+        onClick={closeMenu}
+        className={`
+          fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden transition-opacity duration-300
+          ${isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}
+        `}
+      />
     </>
   );
 }

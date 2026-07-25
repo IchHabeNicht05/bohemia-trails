@@ -14,18 +14,17 @@ interface TourProps {
 }
 
 export const TourCard = ({ id, title, transportTime, duration, difficulty, distance, category, images }: TourProps) => {
-  // Definujeme hlavní obrázek: vezmeme první z pole, pokud pole neexistuje nebo je prázdné, použijeme fallback
   const mainImage = (images && images.length > 0 && images[0].url) 
     ? images[0].url 
     : "/Jizerky.jpg";
 
   return (
-    <div className="bg-white border border-stone-200 shadow-sm rounded-2xl overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col group cursor-pointer">
+    <div className="group relative bg-white border border-[#1c1917]/10 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
       
-      {/* Horní část: Fotka */}
-      <div className="relative h-56 overflow-hidden bg-emerald-100">
+      {/* 1. HORNÍ ČÁST: FOTKA */}
+      <div className="relative h-60 overflow-hidden bg-stone-100">
         {category && (
-          <div className="absolute top-4 left-4 z-10 bg-white/90 backdrop-blur-sm px-4 py-1.5 text-xs font-black tracking-wide uppercase text-emerald-900 rounded-full shadow-sm">
+          <div className="absolute top-4 left-4 z-10 bg-white/95 backdrop-blur-md px-3.5 py-1 text-[11px] font-extrabold tracking-wider uppercase text-[#1b4332] rounded-full shadow-sm border border-[#1c1917]/5">
             {category}
           </div>
         )}
@@ -34,49 +33,55 @@ export const TourCard = ({ id, title, transportTime, duration, difficulty, dista
           src={mainImage} 
           alt={title}
           fill
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
+          className="object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
         
-        <div className="absolute inset-0 bg-linear-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+        {/* Jemný gradient na spodku fotky */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity" />
       </div>
 
-      {/* Spodní část: Texty */}
+      {/* 2. SPODNÍ ČÁST: TEXTY A PARAMETRY */}
       <div className="p-6 flex flex-col grow">
-        <h3 className="text-2xl font-extrabold text-emerald-950 mb-4 group-hover:text-emerald-600 transition-colors leading-tight">
-          {title}
+        
+        {/* Nadpis s odkazem roztaženým přes celou kartu */}
+        <h3 className="text-xl font-extrabold text-[#1c1917] mb-4 group-hover:text-[#1b4332] transition-colors leading-snug">
+          <Link href={`/tour/${id}`} className="after:absolute after:inset-0">
+            {title}
+          </Link>
         </h3>
         
-        <div className="flex flex-wrap gap-5 text-sm text-stone-600 mb-8 font-medium">
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1.5">
-              <Clock size={18} className="text-emerald-500" /> 
-              <span className='font-bold'>{duration}</span>
-            </div>
-            <div className="w-px h-4 bg-stone-200" /> {/* Malý oddělovač */}
-            <div className="flex items-center gap-1.5">
-              <Car size={18} className="text-emerald-500" /> 
-              <span className='font-bold'>{transportTime || "1.5h+1.5h"}</span>
-            </div>
+        {/* Parametry výletu */}
+        <div className="grid grid-cols-2 gap-y-3 gap-x-2 text-xs text-[#57534e] mb-6 font-medium">
+          <div className="flex items-center gap-2">
+            <Clock size={16} className="text-[#1b4332] shrink-0" /> 
+            <span><strong className="text-[#1c1917] font-bold">{duration}</strong> activity</span>
           </div>
 
           <div className="flex items-center gap-2">
-            <Mountain size={18} className="text-emerald-500" /> 
-            <span className='font-bold'>{difficulty}</span>
+            <Car size={16} className="text-[#1b4332] shrink-0" /> 
+            <span><strong className="text-[#1c1917] font-bold">{transportTime || "1.5h + 1.5h"}</strong> transfer</span>
           </div>
-          {distance && (
+
           <div className="flex items-center gap-2">
-            <Map size={18} className="text-emerald-500" /> 
-            <span className='font-bold'>{distance}</span>
+            <Mountain size={16} className="text-[#1b4332] shrink-0" /> 
+            <span><strong className="text-[#1c1917] font-bold">{difficulty}</strong></span>
           </div>
-        )}
+
+          {distance && (
+            <div className="flex items-center gap-2">
+              <Map size={16} className="text-[#1b4332] shrink-0" /> 
+              <span><strong className="text-[#1c1917] font-bold">{distance}</strong> walk</span>
+            </div>
+          )}
         </div>
 
-        <Link 
-          href={`/tour/${id}`} 
-          className="mt-auto w-full py-3.5 bg-stone-50 text-emerald-800 border border-stone-200 hover:bg-emerald-500 hover:text-white hover:border-emerald-500 font-bold rounded-xl transition-all flex items-center justify-center gap-2"
-        >
-          View Details <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-        </Link>
+        {/* Vizuální tlačítko (akce) */}
+        <div className="mt-auto w-full py-3 bg-[#f7f4ed] text-[#1b4332] group-hover:bg-[#1b4332] group-hover:text-white font-bold rounded-xl transition-all duration-200 flex items-center justify-center gap-2 text-xs uppercase tracking-wider border border-[#1c1917]/5">
+          View Experience 
+          <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+        </div>
+
       </div>
     </div>
   );
