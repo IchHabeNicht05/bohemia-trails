@@ -15,7 +15,7 @@ interface Tour {
   images: { url: string; portrait: boolean }[];
   description?: string;
   included?: string[];
-  notIncluded?: string;
+  notIncluded?: string | string[];
 }
 
 interface TourListProps {
