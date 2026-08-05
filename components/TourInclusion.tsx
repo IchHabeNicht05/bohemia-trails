@@ -2,7 +2,7 @@ import { Check, Car, User, Droplets, Utensils, Ticket, Waves, Bike, Brush, Info,
 
 interface InclusionProps {
   included: string[];
-  notIncluded: string;
+  notIncluded: string | string[]; // Povolujeme string i pole řetězců
 }
 
 export default function TourInclusion({ included, notIncluded }: InclusionProps) {
@@ -18,7 +18,14 @@ export default function TourInclusion({ included, notIncluded }: InclusionProps)
     return <Check size={20} />;
   };
 
-  const isLunchFocused = notIncluded.toLowerCase().includes("lunch") || notIncluded.toLowerCase().includes("food");
+  // Bezpečná převod na text pro vyhledávání
+  const notIncludedText = Array.isArray(notIncluded)
+    ? notIncluded.join(" ")
+    : (notIncluded || "");
+
+  const isLunchFocused =
+    notIncludedText.toLowerCase().includes("lunch") ||
+    notIncludedText.toLowerCase().includes("food");
   
   const notIncludedTitle = isLunchFocused ? "Lunch & Food" : "Exclusions";
   const notIncludedIcon = isLunchFocused ? (
@@ -73,9 +80,19 @@ export default function TourInclusion({ included, notIncluded }: InclusionProps)
               <p className="text-[#1b4332] font-extrabold uppercase text-xs tracking-widest mb-1">
                 {notIncludedTitle}
               </p>
-              <p className="text-[#57534e] leading-relaxed font-medium text-sm sm:text-base">
-                {notIncluded}
-              </p>
+              
+              {/* Vykreslení textu nebo pole řádků */}
+              {Array.isArray(notIncluded) ? (
+                <ul className="space-y-1.5 text-[#57534e] font-medium text-sm sm:text-base">
+                  {notIncluded.map((item, idx) => (
+                    <li key={idx}>• {item}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-[#57534e] leading-relaxed font-medium text-sm sm:text-base">
+                  {notIncluded}
+                </p>
+              )}
             </div>
           </div>
         </div>
