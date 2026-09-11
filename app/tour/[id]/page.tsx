@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Script from "next/script";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Clock, Mountain, Map, CalendarCheck, Car } from "lucide-react";
+import { ArrowLeft, Clock, Mountain, Map, CalendarCheck, Car, Play } from "lucide-react";
 import { TOURS } from "@/lib/data";
 import TourGallery from "@/components/TourGallery";
 import TourInclusion from "@/components/TourInclusion";
@@ -14,7 +14,7 @@ export default async function TourDetail({
 }) {
   const resolvedParams = await params;
   const tourId = parseInt(resolvedParams.id, 10);
-  const tour = TOURS.find((t) => t.id === tourId);
+  const tour = TOURS.find((t) => t.id === tourId) as typeof TOURS[number] & { videoUrl?: string };
 
   if (!tour) return notFound();
 
@@ -52,7 +52,43 @@ export default async function TourDetail({
             {tour.title}
           </h1>
 
-          {/* GALERIE */}
+          {/* 1. VIDEO BANNER */}
+          {tour.videoUrl && (
+            <div className="mb-10 p-6 sm:p-10 bg-[#f7f4ed] rounded-[2.5rem] border border-[#1c1917]/5 flex flex-col sm:flex-row items-center justify-between gap-8 sm:gap-12 shadow-sm">
+              
+              {/* Textová část vlevo */}
+              <div className="flex-1 text-center sm:text-left">
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1 bg-[#1b4332]/10 border border-[#1b4332]/15 text-[#1b4332] text-xs font-extrabold tracking-widest uppercase rounded-full mb-4">
+                  <Play size={12} className="fill-current" /> Video First
+                </div>
+                
+                <h3 className="text-2xl sm:text-4xl font-extrabold text-[#1c1917] mb-3 tracking-tight">
+                  Watch Experience
+                </h3>
+                <p className="text-[#57534e] text-base sm:text-lg leading-relaxed max-w-md mx-auto sm:mx-0 font-medium">
+                  Get a quick feel for the atmosphere and details of this tour before browsing photos.
+                </p>
+              </div>
+
+              {/* Video přehrávač vpravo (zvětšený max-w) */}
+              <div className="shrink-0 w-full max-w-[280px] sm:max-w-[320px] md:max-w-[340px]">
+                <div className="relative aspect-[9/16] rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white bg-stone-900">
+                  <video
+                    src={tour.videoUrl}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-cover rounded-[1.7rem]"
+                  >
+                    Váš prohlížeč nepodporuje přehrávání videa.
+                  </video>
+                </div>
+              </div>
+
+            </div>
+          )}
+
+          {/* 2. FOTOGALERIE (Plná šířka pod videem) */}
           <div className="mb-12">
             <TourGallery images={tour.images || [{ url: "/Jizerky.jpg", portrait: false }]} />
           </div>
@@ -128,7 +164,7 @@ export default async function TourDetail({
               Instant confirmation & flexible booking options.
             </p>
             
-            {/* PŮVODNÍ PRŮMYSLOVÝ BÓKUN WIDGET DIV */}
+            {/* BÓKUN WIDGET DIV */}
             <div className="w-full bg-white rounded-2xl p-2 sm:p-4 text-[#1c1917] shadow-inner">
               <div 
                 className="bokunWidget w-full" 

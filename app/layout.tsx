@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google"; 
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import CookieBanner from "@/components/CookieBanner";
+import LayoutWrapper from "@/components/LayoutWrapper";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 const poppins = Poppins({ 
@@ -59,12 +57,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={poppins.variable}>
       <body className={`${poppins.className} flex flex-col min-h-screen bg-[#f7f4ed] text-[#1c1917] antialiased`}>
-        <Navbar />
-        <div className="grow">
-          {children}
-        </div>
-        <Footer />
-        <CookieBanner />
+        <LayoutWrapper>{children}</LayoutWrapper>
         <GoogleAnalytics gaId="G-PEXF4Z0J4Z" />
       </body>
     </html>
