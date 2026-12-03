@@ -8,8 +8,8 @@ export interface TourProps {
   title: string;
   transportTime?: string;
   transport_time?: string;
-  duration: string;
-  difficulty: string;
+  duration?: string;
+  difficulty?: string;
   distance?: string;
   category?: string;
   images?: { url: string; portrait?: boolean }[] | any;
@@ -31,7 +31,8 @@ export const TourCard = ({
       ? images[0].url
       : "/Jizerky.jpg";
 
-  const displayTransportTime = transportTime || transport_time || "1.5h + 1.5h";
+  const displayTransportTime = transportTime || transport_time;
+  const isTimeRange = duration?.includes("-") || duration?.includes("–") || duration?.includes(":");
 
   return (
     <div className="group relative bg-white border border-[#1c1917]/10 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
@@ -61,24 +62,32 @@ export const TourCard = ({
         </h3>
         
         <div className="grid grid-cols-2 gap-y-3 gap-x-2 text-xs text-[#57534e] mb-6 font-medium">
-          <div className="flex items-center gap-2">
-            <Clock size={16} className="text-[#1b4332] shrink-0" /> 
-            <span><strong className="text-[#1c1917] font-bold">{duration}</strong> activity</span>
-          </div>
+          {duration && (
+            <div className="flex items-center gap-2">
+              <Clock size={16} className="text-[#1b4332] shrink-0" /> 
+              <span>
+                <strong className="text-[#1c1917] font-bold">{duration}</strong>
+                {!isTimeRange && " activity"}
+              </span>
+            </div>
+          )}
 
-          <div className="flex items-center gap-2">
-            <Car size={16} className="text-[#1b4332] shrink-0" /> 
-            <span><strong className="text-[#1c1917] font-bold">{displayTransportTime}</strong> transfer</span>
-          </div>
+          {displayTransportTime && (
+            <div className="flex items-center gap-2">
+              <Car size={16} className="text-[#1b4332] shrink-0" /> 
+              <span><strong className="text-[#1c1917] font-bold">{displayTransportTime}</strong> transfer</span>
+            </div>
+          )}
 
-          <div className="flex items-center gap-2">
-            <Mountain size={16} className="text-[#1b4332] shrink-0" /> 
-            <span><strong className="text-[#1c1917] font-bold">{difficulty}</strong></span>
-          </div>
+          {difficulty && (
+            <div className="flex items-center gap-2">
+              <Mountain size={16} className="text-[#1b4332] shrink-0" /> 
+              <span><strong className="text-[#1c1917] font-bold">{difficulty}</strong></span>
+            </div>
+          )}
 
           {distance && (
             <div className="flex items-center gap-2">
-              <Map size={16} className="text-[#1b4332] shrink-0" /> 
               <span><strong className="text-[#1c1917] font-bold">{distance}</strong> walk</span>
             </div>
           )}

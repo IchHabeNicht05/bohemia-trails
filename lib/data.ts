@@ -1,4 +1,38 @@
-export const TOURS: any[] = [];
+/*export const TOURS: any[] = [];*/
+
+export const TOURS = [
+  {
+    id: 1,
+    bokunId: 1371693,
+    title: "GLASS & MOUNTAINS: A DAY IN HARRACHOV",
+    transportTime: "",
+    duration: "8:00 - 18:00",
+    difficulty: "",
+    distance: "",
+    category: "Nature",
+    images: [ { url: "/images/tours/mumlav-5.webp", portrait: false}, { url: "/images/tours/mumlav-1.webp", portrait: true }, { url: "/images/tours/mumlav-11.webp", portrait: true }, { url: "/images/tours/sklarna_1.webp", portrait: true}, { url: "/images/tours/sklarna-5.webp", portrait: true}, { url: "/images/tours/sklarna-7.webp", portrait: true}, { url: "/images/tours/sklarna-11.webp", portrait: false}, { url: "/images/tours/stepanka-11.webp", portrait: false}, { url: "/images/tours/stepanka-14.webp", portrait: true}, { url: "/images/tours/stepanka-15.webp", portrait: false}, { url: "/images/tours/stepanka-16.webp", portrait: true}, { url: "/images/tours/stepanka-17.webp", portrait: false} ], 
+    description: `Leave the city behind for a day that feels a world away from Prague. Watch glass being born, wander to a waterfall hidden in the forest, and climb a fairytale tower with views that stretch for miles.
+
+See Glass Come to Life
+There is something hypnotic about watching glowing glass take shape. In Bohemia's oldest working glassworks, you'll feel the heat, watch real craftsmen at work and see why Czech glass has been admired around the world for generations. You'll never look at a glass the same way again.
+
+Hear the Waterfall Before You See It
+A short stroll through the forest, and then you hear it. The Mumlava Waterfall is one of the most visited natural attractions in the country, and it's easy to see why: wild water, ancient granite and fresh mountain air. Come in summer to feel the spray, or in winter to see the whole scene turn to ice.
+
+Climb a Fairytale Tower
+Finish with a climb up Štěpánka, a stone tower straight out of a storybook and the oldest lookout tower in the Jizera Mountains. Step out at the top and the whole mountain landscape opens up around you, perfect for photos you'll want to share.
+
+Small Group, Zero Stress
+Just a small group of up to 8 and a guide who knows the stories behind every stop.`,
+    included: [
+      "Transport",
+      "Local Lunch",
+      "Glass Factory Tour with Professional Guide",
+      "Lookout Tower Ticket"
+    ],
+    notIncluded: ""
+  }
+];
 
 {/*export const TOURS = [
   { id: 1, bokunId: 1230202, title: "THE JIZERA RIVER CANYON",transportTime: "1.5h + 1.5h", duration: "3h", difficulty: "Moderate", distance: "8.1km", category: "Nature", images: [ { url: "/images/tours/jizerarivercanyon1.jpeg", portrait: false }, { url: "/images/tours/jizerarivercanyon2.webp", portrait: false }, { url: "/images/tours/jizerarivercanyon3.jpg", portrait: false }, { url: "/images/tours/jizerarivercanyon4.jpg", portrait: false } ], description: "The Rieger Trail offers stunning views of the Jizera River, rocky cliffs, and peaceful forests in the Bohemian Paradise. Famous for its dramatic hanging galleries above the canyon, it is one of the most scenic hikes in the Czechia. This moderate trail is perfect for travelers looking for nature, adventure, and unforgettable landscapes.", included: ["Transport", "Guide´s service", "Water Refill", "Lunch"], notIncluded: "Personal travel insurance is not included." },
