@@ -23,7 +23,6 @@ export const TourCard = ({
   duration,
   difficulty,
   distance,
-  category,
   images
 }: TourProps) => {
   const mainImage =
@@ -37,12 +36,6 @@ export const TourCard = ({
   return (
     <div className="group relative bg-white border border-[#1c1917]/10 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
       <div className="relative h-60 overflow-hidden bg-stone-100">
-        {category && (
-          <div className="absolute top-4 left-4 z-10 bg-white/95 backdrop-blur-md px-3.5 py-1 text-[11px] font-extrabold tracking-wider uppercase text-[#1b4332] rounded-full shadow-sm border border-[#1c1917]/5">
-            {category}
-          </div>
-        )}
-        
         <Image
           src={mainImage} 
           alt={title}

@@ -33,7 +33,7 @@ export default async function TourDetail({
         
         {/* TLAČÍTKO ZPĚT */}
         <Link
-          href="/"
+          href="/tour"
           className="inline-flex items-center gap-2 text-[#1b4332] hover:text-[#122e22] font-bold mb-8 transition-colors group text-xs uppercase tracking-widest"
         >
           <ArrowLeft
@@ -46,10 +46,7 @@ export default async function TourDetail({
         {/* HLAVNÍ KARTA DETAILU */}
         <div className="bg-white rounded-[2rem] p-6 sm:p-10 md:p-12 shadow-sm border border-[#1c1917]/10">
           
-          {/* KATEGORIE & NADPIS */}
-          <div className="inline-block px-3.5 py-1 bg-[#1b4332]/5 border border-[#1b4332]/10 text-[#1b4332] text-xs font-extrabold tracking-widest uppercase rounded-full mb-4">
-            {tour.category}
-          </div>
+          {/* NADPIS */}
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-[#1c1917] mb-8 tracking-tight leading-tight">
             {tour.title}
           </h1>
