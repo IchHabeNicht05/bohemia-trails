@@ -10,7 +10,7 @@ export const TOURS = [
     difficulty: "",
     distance: "",
     category: "Nature",
-    images: [ { url: "/images/tours/mumlav-5.webp", portrait: false}, { url: "/images/tours/mumlav-1.webp", portrait: true }, { url: "/images/tours/mumlav-11.webp", portrait: true }, { url: "/images/tours/sklarna_1.webp", portrait: true}, { url: "/images/tours/sklarna-5.webp", portrait: true}, { url: "/images/tours/sklarna-7.webp", portrait: true}, { url: "/images/tours/sklarna-11.webp", portrait: false}, { url: "/images/tours/stepanka-11.webp", portrait: false}, { url: "/images/tours/stepanka-14.webp", portrait: true}, { url: "/images/tours/stepanka-15.webp", portrait: false}, { url: "/images/tours/stepanka-16.webp", portrait: true}, { url: "/images/tours/stepanka-17.webp", portrait: false} ], 
+    images: [ { url: "/images/tours/sklarna_1.webp", portrait: true}, { url: "/images/tours/sklarna-5.webp", portrait: true}, { url: "/images/tours/sklarna-7.webp", portrait: true}, { url: "/images/tours/sklarna-11.webp", portrait: false}, { url: "/images/tours/mumlav-5.webp", portrait: false}, { url: "/images/tours/mumlav-1.webp", portrait: true }, { url: "/images/tours/mumlav-11.webp", portrait: true }, { url: "/images/tours/stepanka-11.webp", portrait: false}, { url: "/images/tours/stepanka-14.webp", portrait: true}, { url: "/images/tours/stepanka-15.webp", portrait: false}, { url: "/images/tours/stepanka-16.webp", portrait: true}, { url: "/images/tours/stepanka-17.webp", portrait: false} ], 
     description: `Leave the city behind for a day that feels a world away from Prague. Watch glass being born, wander to a waterfall hidden in the forest, and climb a fairytale tower with views that stretch for miles.
 
 See Glass Come to Life
