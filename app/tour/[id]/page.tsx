@@ -33,7 +33,7 @@ export default async function TourDetail({
         
         {/* TLAČÍTKO ZPĚT */}
         <Link
-          href="/tour"
+          href="/"
           className="inline-flex items-center gap-2 text-[#1b4332] hover:text-[#122e22] font-bold mb-8 transition-colors group text-xs uppercase tracking-widest"
         >
           <ArrowLeft
