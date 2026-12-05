@@ -64,16 +64,18 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 href={link.path}
-                className={`text-xs xl:text-sm font-bold tracking-widest transition-colors hover:text-[#00df89] ${
-                  isActive(link.path)
-                    ? "text-[#00df89] border-b-2 border-[#00df89] pb-1"
-                    : "text-emerald-50/80"
+                className={`group relative pb-1 text-xs xl:text-sm font-bold tracking-widest transition-colors duration-300 hover:text-[#00df89] ${
+                  isActive(link.path) ? "text-[#00df89]" : "text-emerald-50/80"
                 }`}
               >
                 {link.name}
+                <span
+                  className={`absolute bottom-0 left-1/2 h-0.5 -translate-x-1/2 rounded-full bg-[#00df89] transition-[width] duration-300 ease-out ${
+                    isActive(link.path) ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
+                />
               </Link>
             ))}
-
             <Link
               href="/custom-tour"
               className="px-6 py-2.5 bg-[#00df89] hover:bg-[#00c478] text-[#133124] font-bold rounded-full transition-all hover:scale-105 shadow-sm text-xs uppercase tracking-widest"
