@@ -21,7 +21,7 @@ export const TOURS = [
     {
       time: "10:30",
       title: "The Magnificent Mumlava Waterfall",
-      description: "Feel the power of one of the most impressive waterfalls in the Czech Republic and capture truly stunning photos.",
+      description: "Feel the power of one of the most impressive waterfalls in the Czechia and capture truly stunning photos.",
     },
     {
       time: "11:40",
