@@ -7,6 +7,60 @@ export const TOURS = [
     title: "GLASS & MOUNTAINS: A DAY IN HARRACHOV",
     transportTime: "",
     duration: "8:00 - 18:00",
+    itinerary: [
+    {
+      time: "8:00",
+      title: "Departure from Prague",
+      description: "Meet us at Černý Most and set off for the majestic Krkonoše Mountains.",
+    },
+    {
+      time: "10:00",
+      title: "Welcome to Harrachov",
+      description: "A short introduction to this mountain region and town before strolling to the waterfall.",
+    },
+    {
+      time: "10:30",
+      title: "The Magnificent Mumlava Waterfall",
+      description: "Feel the power of one of the most impressive waterfalls in the Czech Republic and capture truly stunning photos.",
+    },
+    {
+      time: "11:40",
+      title: "The Historic Novosad Glassworks",
+      description: "Step into one of the oldest glassworks in the country, where glowing molten glass becomes exquisite art.",
+    },
+    {
+      time: "12:00",
+      title: "A Well-Deserved Lunch",
+      description: "Warm up, relax and enjoy your meal.",
+    },
+    {
+      time: "13:00",
+      title: "Fascinating Glassmaking Tour",
+      description: "Watch master glassmakers perform their remarkable craft right by the furnace.",
+    },
+    {
+      time: "13:45",
+      title: "Free Time",
+      description: "45 minutes your way: visit the museum, enjoy a cosy coffee, find a beautiful glass souvenir or pick up some local beer.",
+    },
+    {
+      time: "14:30",
+      title: "Off to Štěpánka",
+    },
+    {
+      time: "14:50",
+      title: "Štěpánka Lookout Tower",
+      description: "The perfect finale: the oldest stone lookout tower in the region, with glorious panoramic views.",
+    },
+    {
+      time: "16:00",
+      title: "Heading Back",
+    },
+    {
+      time: "Around 18:00",
+      title: "Arrival at Černý Most, Prague",
+    },
+  ],
     difficulty: "",
     distance: "",
     category: "Nature",
@@ -31,7 +85,7 @@ Just a small group of up to 8 and a guide who knows the stories behind every sto
       "Lookout Tower Ticket"
     ],
     notIncluded: ""
-  }
+  },
 ];
 
 {/*export const TOURS = [

@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowDown, Clock, Mountain, Map, CalendarCheck, Car, Play } 
 import { TOURS } from "@/lib/data";
 import TourGallery from "@/components/TourGallery";
 import TourInclusion from "@/components/TourInclusion";
+import TourItinerary, { ItineraryStep } from "@/components/TourItinerary";
 
 export default async function TourDetail({
   params,
@@ -14,7 +15,10 @@ export default async function TourDetail({
 }) {
   const resolvedParams = await params;
   const tourId = parseInt(resolvedParams.id, 10);
-  const tour = TOURS.find((t) => t.id === tourId) as typeof TOURS[number] & { videoUrl?: string };
+  const tour = TOURS.find((t) => t.id === tourId) as typeof TOURS[number] & {
+    videoUrl?: string;
+    itinerary?: ItineraryStep[];
+  };
 
   if (!tour) return notFound();
 
@@ -33,7 +37,7 @@ export default async function TourDetail({
         
         {/* TLAČÍTKO ZPĚT */}
         <Link
-          href="/"
+          href="/tour"
           className="inline-flex items-center gap-2 text-[#1b4332] hover:text-[#122e22] font-bold mb-8 transition-colors group text-xs uppercase tracking-widest"
         >
           <ArrowLeft
@@ -144,7 +148,7 @@ export default async function TourDetail({
             </div>
           )}
 
-          {/* POPIS A ZAHRNUTÉ SLUŽBY */}
+          {/* POPIS, ZAHRNUTÉ SLUŽBY A ITINERÁŘ */}
           <div className="mb-14 max-w-none">
             <div className="space-y-6 text-lg sm:text-xl text-[#1c1917]">
               {tour.description.split("\n\n").map((block, index) => {
@@ -173,6 +177,12 @@ export default async function TourDetail({
               included={tour.included || []} 
               notIncluded={tour.notIncluded || ""} 
             />
+
+            {tour.itinerary && tour.itinerary.length > 0 && (
+              <div className="mt-8">
+                <TourItinerary steps={tour.itinerary} />
+              </div>
+            )}
           </div>
 
           {/* BÓKUN REZERVAČNÍ ZÓNA */}
